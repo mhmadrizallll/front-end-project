@@ -1,0 +1,165 @@
+/* navbar desktop */
+.navbar-custom {
+  background: white;
+  transition: all 0.3s ease;
+  z-index: 1100;
+}
+
+/* tombol toggle */
+.toggle-btn {
+  border: none;
+  background: transparent;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+/* wrapper icon */
+.icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* icon dasar */
+.icon {
+  position: absolute;
+  font-size: 28px;
+  transition: all 0.35s ease;
+}
+
+/* hamburger */
+.hamburger {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* cross */
+.cross {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+/* saat open */
+.icon-wrapper.open .hamburger {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+.icon-wrapper.open .cross {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* dropdown menu */
+.dropdown-menu {
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+  transform-origin: top;
+  animation: paperDrop 0.35s ease forwards;
+}
+
+/* animasi kertas turun */
+@keyframes paperDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scaleY(0.9);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(5px) scaleY(1.02);
+  }
+
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* hilangkan panah dropdown */
+.dropdown-menu::before,
+.dropdown-menu::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* parent dropdown */
+.nav-category {
+  position: static;
+}
+
+/* dropdown mengikuti container */
+.nav-category .dropdown-menu {
+  width: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.5rem;
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.nav-category .dropdown-item {
+  padding: 10px 20px;
+}
+
+/* ================= MOBILE ================= */
+
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  z-index: 1040;
+}
+
+.mobile-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    display: block !important;
+  }
+
+  .menu {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100%;
+    overflow-y: auto;
+    background: white;
+    padding: 80px 20px;
+    transition: left 0.35s ease;
+    z-index: 1050;
+
+    opacity: 1;
+    transform: none;
+  }
+
+  .menu.show-menu {
+    left: 0;
+  }
+
+  .menu.closing {
+    left: -260px;
+  }
+
+  /* navlink full width */
+  .navbar-nav {
+    width: 100%;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 12px 0;
+    width: 100%;
+    text-align: left;
+  }
+}
